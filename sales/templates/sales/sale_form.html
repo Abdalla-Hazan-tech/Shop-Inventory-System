@@ -1,0 +1,25 @@
+{% extends 'core/base.html' %}
+{% block title %}New Sale{% endblock %}
+{% block content %}
+<div class="container mt-4">
+  <h2>POS - New Sale</h2>
+  <form method="post">{% csrf_token %}
+    {{ form.as_p }}
+    {{ formset.management_form }}
+    <table class="table">
+      <thead><tr><th>Product</th><th>Qty</th><th>Price</th><th>Remove</th></tr></thead>
+      <tbody>
+        {% for form in formset.forms %}
+        <tr>
+          <td>{{ form.product }}</td>
+          <td>{{ form.quantity }}</td>
+          <td>{{ form.price }}</td>
+          <td>{{ form.DELETE }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <button class="btn btn-success">Complete Sale</button>
+  </form>
+</div>
+{% endblock %}

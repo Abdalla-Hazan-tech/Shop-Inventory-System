@@ -1,0 +1,20 @@
+{% extends 'core/base.html' %}
+{% block title %}Stock In{% endblock %}
+{% block content %}
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Stock In History</h2>
+    <a class="btn btn-primary" href="{% url 'stock:in_add' %}">Add Stock In</a>
+  </div>
+  <table class="table">
+    <thead><tr><th>ID</th><th>Product</th><th>Supplier</th><th>Qty</th><th>Price</th><th>Date</th></tr></thead>
+    <tbody>
+      {% for e in entries %}
+      <tr><td>{{ e.id }}</td><td>{{ e.product }}</td><td>{{ e.supplier }}</td><td>{{ e.quantity }}</td><td>{{ e.price }}</td><td>{{ e.date }}</td></tr>
+      {% empty %}
+      <tr><td colspan="6">No stock entries yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'core/base.html' %}
+{% block title %}Daily Report{% endblock %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Daily Report</h2>
+  <p><strong>Revenue:</strong> {{ revenue }}</p>
+  <p><strong>Cost:</strong> {{ cost }}</p>
+  <p><strong>Profit:</strong> {{ profit }}</p>
+  <h4>Sales</h4>
+  <ul>
+    {% for s in sales %}<li>Sale #{{ s.id }} - {{ s.total }} at {{ s.date }}</li>{% empty %}<li>No sales</li>{% endfor %}
+  </ul>
+</div>
+{% endblock %}

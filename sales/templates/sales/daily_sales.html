@@ -1,0 +1,17 @@
+{% extends 'core/base.html' %}
+{% block title %}Daily Sales{% endblock %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Today's Sales</h2>
+  <table class="table">
+    <thead><tr><th>ID</th><th>Cashier</th><th>Date</th><th>Total</th></tr></thead>
+    <tbody>
+      {% for s in sales %}
+      <tr><td>{{ s.id }}</td><td>{{ s.cashier }}</td><td>{{ s.date }}</td><td>{{ s.total }}</td></tr>
+      {% empty %}
+      <tr><td colspan="4">No sales today.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

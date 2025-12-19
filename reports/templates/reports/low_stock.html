@@ -1,0 +1,17 @@
+{% extends 'core/base.html' %}
+{% block title %}Low Stock{% endblock %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Low Stock Items</h2>
+  <table class="table">
+    <thead><tr><th>Product</th><th>Stock</th><th>Threshold</th></tr></thead>
+    <tbody>
+      {% for p in items %}
+      <tr><td>{{ p.name }}</td><td>{{ p.stock }}</td><td>{{ p.low_stock_threshold }}</td></tr>
+      {% empty %}
+      <tr><td colspan="3">All stocks are healthy.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

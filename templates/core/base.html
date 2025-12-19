@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Shop Eventry{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="/">Shop Eventry</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsExample07" aria-controls="navbarsExample07" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarsExample07">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">{% if db_ready %}<a class="nav-link" href="{% url 'products:list' %}">Products</a>{% else %}<span class="nav-link disabled">Products</span>{% endif %}</li>
+            <li class="nav-item">{% if db_ready %}<a class="nav-link" href="{% url 'stock:in_list' %}">Stock</a>{% else %}<span class="nav-link disabled">Stock</span>{% endif %}</li>
+            <li class="nav-item">{% if db_ready %}<a class="nav-link" href="{% url 'sales:add' %}">Sales (POS)</a>{% else %}<span class="nav-link disabled">Sales (POS)</span>{% endif %}</li>
+            <li class="nav-item">{% if db_ready %}<a class="nav-link" href="{% url 'suppliers:list' %}">Suppliers</a>{% else %}<span class="nav-link disabled">Suppliers</span>{% endif %}</li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" id="reportsDropdown" data-bs-toggle="dropdown">Reports</a>
+              <ul class="dropdown-menu">
+                {% if db_ready %}
+                  <li><a class="dropdown-item" href="{% url 'reports:daily' %}">Daily</a></li>
+                  <li><a class="dropdown-item" href="{% url 'reports:weekly' %}">Weekly</a></li>
+                  <li><a class="dropdown-item" href="{% url 'reports:best_selling' %}">Best Selling</a></li>
+                  <li><a class="dropdown-item" href="{% url 'reports:low_stock' %}">Low Stock</a></li>
+                {% else %}
+                  <li><span class="dropdown-item disabled">Daily</span></li>
+                  <li><span class="dropdown-item disabled">Weekly</span></li>
+                  <li><span class="dropdown-item disabled">Best Selling</span></li>
+                  <li><span class="dropdown-item disabled">Low Stock</span></li>
+                {% endif %}
+              </ul>
+            </li>
+          </ul>
+          <ul class="navbar-nav">
+            {% if db_ready %}
+              {% if user.is_authenticated %}
+                <li class="nav-item"><a class="nav-link" href="#">{{ user.username }}</a></li>
+                <li class="nav-item"><a class="nav-link" href="/admin/logout/">Logout</a></li>
+              {% else %}
+                <li class="nav-item"><a class="nav-link" href="/admin/login/">Login</a></li>
+              {% endif %}
+            {% else %}
+              <li class="nav-item"><a class="nav-link" href="/admin/login/">Login</a></li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main class="py-4">
+      {% block content %}{% endblock %}
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+  </html>

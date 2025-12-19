@@ -1,0 +1,17 @@
+{% extends 'core/base.html' %}
+{% block title %}Best Selling{% endblock %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Best Selling Products</h2>
+  <table class="table">
+    <thead><tr><th>Product</th><th>Quantity Sold</th></tr></thead>
+    <tbody>
+      {% for it in items %}
+      <tr><td>{{ it.product__name }}</td><td>{{ it.qty }}</td></tr>
+      {% empty %}
+      <tr><td colspan="2">No data</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
